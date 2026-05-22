@@ -1,0 +1,18 @@
+#include<stdlib.h>
+#include<stdio.h> 
+ typedef struct Station{
+  char  nom[100];
+  int dureeverssuiv;
+
+   struct Station* suiv;
+  }Station;
+
+
+  int calculerdureetotale(Station *station){
+    if (station==NULL){
+       return 0;
+    }else{
+    return station->dureeverssuiv + calculerdureetotale(station->suiv);
+    }
+  }
+
